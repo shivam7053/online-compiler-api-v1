@@ -1,0 +1,16 @@
+# ─────────────────────────────────────────────────────────────
+# Local development only.
+# On Render, deploy directly via Docker — no compose needed.
+# ─────────────────────────────────────────────────────────────
+version: "3.8"
+
+services:
+  online-compiler:
+    build: .
+    container_name: online_compiler_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    # No Docker socket, no volume mounts needed
