@@ -59,7 +59,7 @@ def _java_cmd(wd: str) -> list[str]:
 
 def _php_cmd(wd: str) -> list[str]:
     src = os.path.join(wd, "solution.php")
-    return ["sh", "-c", f'php82 "{src}" 2>/dev/null || php "{src}"']
+    return ["sh", "-c", f'php83 "{src}" 2>/dev/null || php "{src}"']
 
 LANGUAGES: dict[str, dict] = {
     "python": {
@@ -80,7 +80,7 @@ LANGUAGES: dict[str, dict] = {
     "php": {
         "filename": "solution.php",
         "cmd":      _php_cmd,
-        "label":    "PHP 8.2",
+        "label":    "PHP 8.3",
     },
 }
 
@@ -92,7 +92,7 @@ def _check_runtimes() -> None:
         "g++":     ["g++",     "--version"],
         "javac":   ["sh", "-c",
                     "export PATH=$PATH:/usr/lib/jvm/java-21-openjdk/bin && javac -version"],
-        "php":     ["sh", "-c", "php82 -v 2>/dev/null || php -v"],
+        "php":     ["sh", "-c", "php83 -v 2>/dev/null || php -v"],
     }
     log.info("Runtime check:")
     for name, cmd in checks.items():
